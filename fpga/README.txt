@@ -1,0 +1,1 @@
+in acest repo se afla fisierele sursa .sv pentru modulele implementate in semaforizarea pe FPGA si avertizarile UART
