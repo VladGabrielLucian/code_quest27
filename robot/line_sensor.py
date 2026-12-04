@@ -21,12 +21,15 @@ def read():
     return tuple(s.value == config.IR_ON_LINE for s in _sensors)
 
 
-def error(ir):
+def error(ir, prefer=0):
     """Line position from a read(): -1 = far left, 0 = centred, +1 = far right, None = lost.
 
     Average position (-1, 0, +1) of the sensors that see the line, so two at once give
     -0.5 / +0.5: only 5 steps. All three on (a crossing line) also gives 0.
+    prefer: at a fork or junction (left AND right see a line) steer -1 = left branch, +1 = right.
     """
+    if prefer and ir[0] and ir[2]:
+        return float(prefer)
     seen = [pos for pos, on in zip((-1, 0, 1), ir) if on]
     return sum(seen) / len(seen) if seen else None
 

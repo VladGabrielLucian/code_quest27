@@ -3,12 +3,13 @@ import cv2
 import numpy as np
 
 # Praguri HSV pentru verde si rosu pe monitor (H: 0-179, S: 0-255, V: 0-255)
-GREEN_LOW = np.array([40, 80, 100])
+# S,V >= 150: lumina monitorului e saturata si luminoasa; cu 100 parchetul/mobila dadeau ROSU fals (38/61 poze)
+GREEN_LOW = np.array([40, 150, 150])
 GREEN_HIGH = np.array([85, 255, 255])
 
-RED_LOW_1 = np.array([0, 100, 100])
+RED_LOW_1 = np.array([0, 150, 150])
 RED_HIGH_1 = np.array([10, 255, 255])
-RED_LOW_2 = np.array([170, 100, 100])
+RED_LOW_2 = np.array([170, 150, 150])
 RED_HIGH_2 = np.array([179, 255, 255])
 
 # Zona din cadru in care ne uitam (0.0 = sus, 0.7 = pana la 70% din inaltime)

@@ -10,6 +10,10 @@ assert line_sensor.error((False, True, False)) == 0
 assert line_sensor.error((False, True, True)) == 0.5
 assert line_sensor.error((False, False, True)) == 1
 assert line_sensor.error((False, False, False)) is None
+# Fork / junction (left and right both on): take the preferred branch
+assert line_sensor.error((True, True, True)) == 0
+assert line_sensor.error((True, True, True), prefer=-1) == -1
+assert line_sensor.error((True, False, True), prefer=1) == 1
 
 # PD: centred = straight at base speed; line on the right = left side faster = turn right
 assert follow(0.0, 0.0) == (config.BASE_SPEED, config.BASE_SPEED)
