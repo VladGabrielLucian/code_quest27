@@ -29,8 +29,9 @@ DIGIT_MASK = np.zeros((DIGIT_SIZE, DIGIT_SIZE), dtype=np.uint8)
 cv2.circle(DIGIT_MASK, (DIGIT_SIZE // 2, DIGIT_SIZE // 2), DIGIT_SIZE // 2 - 2, 255, -1)
 
 # Calea catre templates/ relativa la acest fisier, ca sa mearga si cand e importat din alt folder
+# (build_and_test.py ruleaza din radacina repo-ului, deci templates/ e langa robot/, nu in el)
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-_TMPL_DIR = os.path.join(_BASE_DIR, "templates")
+_TMPL_DIR = os.path.join(_BASE_DIR, "..", "templates")
 
 _FULL_TEMPLATES = {}
 _DIGIT_TEMPLATES = {}
